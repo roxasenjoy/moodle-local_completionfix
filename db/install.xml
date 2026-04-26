@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/completionfix/db" VERSION="20260426" COMMENT="Audit log schema for local_completionfix"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="local_completionfix_log" COMMENT="Audit log of completion fixes applied by this plugin">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="batchid" TYPE="char" LENGTH="64" NOTNULL="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="coursemoduleid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="criteriaid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="oldcompletionstate" TYPE="int" LENGTH="2" NOTNULL="false"/>
+        <FIELD NAME="newcompletionstate" TYPE="int" LENGTH="2" NOTNULL="false"/>
+        <FIELD NAME="oldcrittimecompleted" TYPE="int" LENGTH="10" NOTNULL="false"/>
+        <FIELD NAME="newcrittimecompleted" TYPE="int" LENGTH="10" NOTNULL="false"/>
+        <FIELD NAME="oldcoursetimecompleted" TYPE="int" LENGTH="10" NOTNULL="false"/>
+        <FIELD NAME="newcoursetimecompleted" TYPE="int" LENGTH="10" NOTNULL="false"/>
+        <FIELD NAME="fixmethod" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="api"/>
+        <FIELD NAME="appliedby" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="timeapplied" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="success" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="errormessage" TYPE="text" NOTNULL="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="idx_batchid" UNIQUE="false" FIELDS="batchid"/>
+        <INDEX NAME="idx_user_course" UNIQUE="false" FIELDS="userid, courseid"/>
+        <INDEX NAME="idx_timeapplied" UNIQUE="false" FIELDS="timeapplied"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>
